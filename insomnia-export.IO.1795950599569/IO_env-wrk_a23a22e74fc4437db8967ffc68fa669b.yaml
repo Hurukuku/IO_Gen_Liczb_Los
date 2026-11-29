@@ -1,0 +1,24 @@
+type: environment.insomnia.rest/5.0
+schema_version: "5.1"
+name: IO_env
+meta:
+  id: wrk_a23a22e74fc4437db8967ffc68fa669b
+  created: 1795949773451
+  modified: 1795949773451
+  description: ""
+environments:
+  name: Base Environment
+  meta:
+    id: env_912c03d5af1d73b45ff99b6c38f58f7188537c59
+    created: 1795949773452
+    modified: 1795950303704
+    isPrivate: false
+  data:
+    "": ""
+    base_address: http://127.0.0.1:8000/
+    example_body_1: |-
+      {
+      	"count": 5,
+      	"max_value": 1000
+      }
+    example_body_2: '{"seed":1337,"count":100,"max_value":1000}'

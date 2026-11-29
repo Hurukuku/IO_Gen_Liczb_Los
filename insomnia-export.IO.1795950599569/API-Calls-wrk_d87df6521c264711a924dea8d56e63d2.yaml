@@ -1,0 +1,115 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: API Calls
+meta:
+  id: wrk_d87df6521c264711a924dea8d56e63d2
+  created: 1795877900363
+  modified: 1795950477560
+  description: ""
+collection:
+  - name: Generatory
+    meta:
+      id: fld_6a9d220d763642b480c1143607284551
+      created: 1795950484292
+      modified: 1795950484292
+      sortKey: -1795950484292
+      description: ""
+    children:
+      - url: "{{ _.base_address }}baserandom"
+        name: BaseGenerator
+        meta:
+          id: req_8dc278c588e143fb94996ad8f2169606
+          created: 1795877904363
+          modified: 1795950490404
+          isPrivate: false
+          description: ""
+          sortKey: -1795950486419
+        method: POST
+        body:
+          mimeType: application/json
+          text: "{{ _.example_body_1}}"
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_address }}lcg"
+        name: LcgGenerator
+        meta:
+          id: req_cc52edb93ae044139f6c5cd68b610edd
+          created: 1795949291125
+          modified: 1795950492795
+          isPrivate: false
+          description: ""
+          sortKey: -1795950486369
+        method: POST
+        body:
+          mimeType: application/json
+          text: "{{ _.example_body_2}}"
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_address }}bbs"
+        name: BbsGenerator
+        meta:
+          id: req_3d77a39188af442eb11936cfddd681c0
+          created: 1795949312197
+          modified: 1795950488543
+          isPrivate: false
+          description: ""
+          sortKey: -1795950486319
+        method: POST
+        body:
+          mimeType: application/json
+          text: "{{ _.example_body_2}}"
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_d7ee056a80f531231d9de4dba6b3834e3ab81575
+    created: 1795877900364
+    modified: 1795877900364
+environments:
+  name: Base Environment
+  meta:
+    id: env_d7ee056a80f531231d9de4dba6b3834e3ab81575
+    created: 1795877900364
+    modified: 1795950320726
+    isPrivate: false
+  data:
+    base_address: http://127.0.0.1:8000/
+    example_body_1: |-
+      {
+      	"count": 5,
+      	"max_value": 1000
+      }
+    example_body_2: |-
+      {
+      	"seed": 1337,
+      	"count": 100,
+      	"max_value": 1000
+      }
