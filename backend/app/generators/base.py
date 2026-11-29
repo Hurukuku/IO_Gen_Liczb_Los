@@ -1,4 +1,6 @@
-"""Wspólny interfejs dla wszystkich metod losowania.
+import random
 
-TODO: klasa bazowa, po której dziedziczą konkretne generatory.
-"""
+
+def base_random_gen(seed: int, count: int, max_value: int) -> list[int]:
+    rng = random.Random(seed)
+    return [rng.randint(0, max_value) for _ in range(count)]

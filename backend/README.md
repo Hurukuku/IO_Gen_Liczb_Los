@@ -9,13 +9,11 @@ Wymagany Python 3.11+. Z katalogu `backend/`:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements-dev.txt
+pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
 API: http://127.0.0.1:8000, dokumentacja (Swagger): http://127.0.0.1:8000/docs
-
-Testy: `pytest`
 
 ## Endpointy
 
@@ -35,5 +33,4 @@ app/
 ├── generators/        # algorytmy losowania (wspólny interfejs w base.py)
 ├── entropy/           # zamiana szumu z kamery/mikrofonu na ziarno
 └── services/          # logika: generowanie z zapisem, statystyki
-tests/                 # testy
 ```
