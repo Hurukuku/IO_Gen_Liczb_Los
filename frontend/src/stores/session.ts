@@ -7,6 +7,11 @@ export const useSessionStore = defineStore('session', () => {
   const draws = ref<SessionDrawRecord[]>([])
   const lastDraw = ref<SessionDrawRecord | null>(null)
 
+  function addDraw(record: SessionDrawRecord) {
+    draws.value.push(record)
+    lastDraw.value = record
+  }
+
   function clearSession() {
     // TODO: Dodać czyszczenie danych sesji również po stronie backendu, jeśli będzie potrzebne
     draws.value = []
@@ -16,6 +21,7 @@ export const useSessionStore = defineStore('session', () => {
   return {
     draws,
     lastDraw,
+    addDraw,
     clearSession,
   }
 })
