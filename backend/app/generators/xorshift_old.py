@@ -26,6 +26,6 @@ class Xorshift32:
         return self.next_int() / self.pow232
 
 
-rng = Xorshift32(seed=1337456267)
-for _ in range(5):
-    print(rng.next_int())
+def xorshift32_random_gen(seed: int, count: int, max_value: int) -> list[int]:
+    rng = Xorshift32(seed)
+    return [rng.next_int() for _ in range(count)]
