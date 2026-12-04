@@ -17,12 +17,12 @@ API: http://127.0.0.1:8000, dokumentacja (Swagger): http://127.0.0.1:8000/docs
 
 ## Endpointy
 
-| Metoda | Ścieżka       | Opis                         |
-|--------|---------------|------------------------------|
-| GET    | `/helloworld` | test działania API           |
-| POST   | `/baserandom` | test działania API           |
-| POST   | `/lcg`        | test działania API           |
-| POST   | `/bbs`        | test działania API           |
+| Metoda | Ścieżka       | Opis                               |
+|--------|---------------|------------------------------------|
+| GET    | `/helloworld` | test działania API                 |
+| POST   | `/baserandom` | Zwrot tablicy wylosowanych liczb.  |
+| POST   | `/lcg`        | Zwrot tablicy wylosowanych liczb.  |
+| POST   | `/bbs`        | Zwrot tablicy wylosowanych liczb.  |
 
 ```json
 Request body:
@@ -38,9 +38,10 @@ Response body:
         "numbers": list[] //Lista ze wszystkimi wygenerowanymi liczbami
     }
 
+```    
 ## Struktura
 
-```    
+
 app/
 ├── main.py            # punkt wejścia aplikacji
 ├── config.py          # konfiguracja (zmienne środowiskowe)
