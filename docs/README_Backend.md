@@ -24,7 +24,7 @@ API: http://127.0.0.1:8000, dokumentacja (Swagger): http://127.0.0.1:8000/docs
 | POST   | `/lcg`        | test działania API           |
 | POST   | `/bbs`        | test działania API           |
 
-
+```json
 Request body:
     {
         "seed": int, //Generowany na podstawie zegara serwera jezeli nie podany
@@ -40,7 +40,7 @@ Response body:
 
 ## Struktura
 
-```
+```    
 app/
 ├── main.py            # punkt wejścia aplikacji
 ├── config.py          # konfiguracja (zmienne środowiskowe)
