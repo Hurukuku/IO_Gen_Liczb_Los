@@ -37,7 +37,7 @@ class Xorshift:
 
         if len(chosen_shifts) != 3 or not all(1 <= s <= max_s for s in chosen_shifts):
             raise ValueError(
-                f"Dla wariantu {bits}-bitowego przesunięcia muszą być trójką liczb z zakresu 1–{max_s}."
+                f"Dla wariantu {bits}-bitowego przesunięcia muszą być trójką liczb z zakresu 1-{max_s}."
             )
 
         self.a, self.b, self.c = chosen_shifts
@@ -54,10 +54,24 @@ class Xorshift:
         return self.next_int() / self._max_val
 
 
-def xorshift32_random_gen(seed: int, count: int) -> list[int]:
-    rng = Xorshift(seed, 32)
-    return [rng.next_int() for _ in range(count)]
+WARMUP_STEPS = 10
 
-def xorshift64_random_gen(seed: int, count: int) -> list[int]:
-    rng = Xorshift(seed, 64)
-    return [rng.next_int() for _ in range(count)]
+
+def _xorshift_gen(seed: int, count: int, max_value: int, bits: Literal[32, 64]) -> list[int]:
+    state = seed % 2**bits
+    if state == 0:
+        state = 1
+
+    rng = Xorshift(state, bits)
+    for _ in range(WARMUP_STEPS):
+        rng.next_int()
+
+    return [rng.next_int() * (max_value + 1) // 2**bits for _ in range(count)]
+
+
+def xorshift32_random_gen(seed: int, count: int, max_value: int) -> list[int]:
+    return _xorshift_gen(seed, count, max_value, 32)
+
+
+def xorshift64_random_gen(seed: int, count: int, max_value: int) -> list[int]:
+    return _xorshift_gen(seed, count, max_value, 64)
